@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Details</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Student Details</h1>
+      <p id="studentSummary">View and search student information below.</p>
+
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search students..."
+        aria-label="Search students"
+      />
+
+      <button id="filterButton">Show Students Above 80 Marks</button>
+
+      <div id="studentList"></div>
+
+      <h3 id="averageMarks">Average Marks: 0</h3>
+    </div>
+  </body>
+</html>
