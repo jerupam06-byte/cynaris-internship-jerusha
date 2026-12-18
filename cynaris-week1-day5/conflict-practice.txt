@@ -1,1 +1,1 @@
-Git enables collaboration between developers.
+Git helps developers track and collaborate on code changes.
