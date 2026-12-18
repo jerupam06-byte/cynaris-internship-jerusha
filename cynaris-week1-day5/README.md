@@ -29,6 +29,10 @@
 - Created a Node.js .gitignore file.
 - Verified ignored files using git check-ignore.
 - Created a commit using Conventional Commits.
+- Created two temporary branches to simulate a merge conflict.
+- Modified the same file differently on both branches.
+- Merged the branches and encountered a content conflict.
+- Resolved the conflict by editing the file and committing the resolution.
 
 ## Learning Outcome
 
