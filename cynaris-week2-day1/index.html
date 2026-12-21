@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Cynaris Internship Week 2 Day 1 showcase demonstrating advanced CSS custom properties, dark/light theming, pure CSS animations, pseudo-elements, sticky navigation, and smooth scrolling."
+    />
+    <title>CSS Advanced Studio — Week 2 Day 1 | Cynaris Internship</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231f4562'/%3E%3Cstop offset='1' stop-color='%230f8b8d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='system-ui,sans-serif' font-size='26' font-weight='800'%3ECS%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Sticky navigation bar powered by position: sticky, top: 0, and z-index -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#overview" aria-label="CSS Advanced Studio home">
+          <span class="brand-mark" aria-hidden="true">CS</span>
+          <span class="brand-text">
+            <strong>CSS Studio</strong>
+            <small>Week 2 · Day 1</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary section navigation">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="#overview">Overview</a></li>
+            <li><a class="nav-link" href="#theming">Theming</a></li>
+            <li><a class="nav-link" href="#animations">Animations</a></li>
+            <li>
+              <a class="nav-link" href="#pseudo-elements">Pseudo-elements</a>
+            </li>
+            <li><a class="nav-link" href="#navigation">Navigation</a></li>
+          </ul>
+        </nav>
+
+        <button
+          id="themeToggle"
+          class="theme-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Switch to dark theme"
+        >
+          <span class="theme-toggle__icon" aria-hidden="true">
+            <!-- Sun icon (visible in light theme) -->
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <!-- Moon icon (visible in dark theme) -->
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+            </svg>
+          </span>
+          <span class="theme-toggle__label" id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero / Overview section -->
+      <section class="hero" id="overview">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Cynaris Internship · Front-End Craft</p>
+            <h1 class="hero-title">
+              Advanced CSS patterns for polished, resilient interfaces.
+            </h1>
+            <p class="hero-lead">
+              A dependency-free demonstration of design-token theming with
+              <code>:root</code> and <code>[data-theme="dark"]</code>, GPU-smooth
+              <code>@keyframes</code> loaders, expressive
+              <code>::before</code> / <code>::after</code> pseudo-elements, and
+              sticky smooth-scroll navigation.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#animations">Explore Demos</a>
+              <a class="btn btn-outline" href="#theming">Inspect Tokens</a>
+            </div>
+            <dl class="hero-metrics" aria-label="Implementation highlights">
+              <div>
+                <dt>Dependencies</dt>
+                <dd>0 external</dd>
+              </div>
+              <div>
+                <dt>Animation engine</dt>
+                <dd>Pure CSS</dd>
+              </div>
+              <div>
+                <dt>Theme tokens</dt>
+                <dd>Light / Dark</dd>
+              </div>
+            </dl>
+          </div>
+
+          <aside class="hero-panel" aria-label="Live component preview">
+            <div class="panel-header">
+              <span class="panel-dot" aria-hidden="true"></span>
+              <span class="panel-title">Live CSS Preview</span>
+              <span class="panel-badge">No JS Motion</span>
+            </div>
+
+            <div class="panel-body">
+              <div class="preview-loader-row">
+                <div
+                  class="spinner spinner--sm"
+                  role="status"
+                  aria-label="Continuous CSS loading spinner"
+                ></div>
+                <div class="preview-loader-meta">
+                  <strong>Stylesheet Engine</strong>
+                  <span>Running continuous <code>@keyframes</code> cycle</span>
+                </div>
+              </div>
+
+              <div class="preview-progress-wrap">
+                <div class="preview-progress-labels">
+                  <span>Component Hydration</span>
+                  <span>CSS-only</span>
+                </div>
+                <div
+                  class="progress-track"
+                  role="progressbar"
+                  aria-label="Animated stylesheet progress preview"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                >
+                  <div class="progress-fill progress-fill--smooth"></div>
+                </div>
+              </div>
+
+              <div class="preview-swatches" aria-label="Active theme palette">
+                <span class="mini-swatch mini-swatch--bg" title="--bg-page"></span>
+                <span
+                  class="mini-swatch mini-swatch--surface"
+                  title="--bg-surface"
+                ></span>
+                <span
+                  class="mini-swatch mini-swatch--primary"
+                  title="--brand-primary"
+                ></span>
+                <span
+                  class="mini-swatch mini-swatch--accent"
+                  title="--brand-accent"
+                ></span>
+                <span
+                  class="mini-swatch mini-swatch--text"
+                  title="--text-primary"
+                ></span>
+              </div>
+
+              <pre class="code-card"><code>:root {
+  --brand-accent: #0f8b8d;
+}
+[data-theme="dark"] {
+  --brand-accent: #3dd0c3;
+}</code></pre>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Section 1: Dark / Light Theme Switcher -->
+      <section class="section" id="theming">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Task 01 · Custom Properties</p>
+            <h2 class="section-title">Dark &amp; Light Theme Switcher</h2>
+            <p class="section-description">
+              Light mode loads by default using semantic CSS custom properties
+              defined on <code>:root</code>. Clicking the header toggle switches
+              the root attribute to <code>data-theme="dark"</code>, remapping
+              every surface, border, ink, and accent token simultaneously with
+              smooth transitions.
+            </p>
+          </header>
+
+          <div class="token-grid" aria-label="Live CSS design token swatches">
+            <article class="token-card">
+              <div class="token-swatch swatch-page" aria-hidden="true"></div>
+              <div class="token-info">
+                <h3>--bg-page</h3>
+                <p>Primary canvas backdrop with high readability.</p>
+              </div>
+            </article>
+
+            <article class="token-card">
+              <div class="token-swatch swatch-surface" aria-hidden="true"></div>
+              <div class="token-info">
+                <h3>--bg-surface</h3>
+                <p>Card and panel containers elevated from the canvas.</p>
+              </div>
+            </article>
+
+            <article class="token-card">
+              <div class="token-swatch swatch-primary" aria-hidden="true"></div>
+              <div class="token-info">
+                <h3>--brand-primary</h3>
+                <p>Core Cynaris slate-navy brand tone adapted per theme.</p>
+              </div>
+            </article>
+
+            <article class="token-card">
+              <div class="token-swatch swatch-accent" aria-hidden="true"></div>
+              <div class="token-info">
+                <h3>--brand-accent</h3>
+                <p>Teal highlight for interactive cues, rings, and borders.</p>
+              </div>
+            </article>
+
+            <article class="token-card">
+              <div class="token-swatch swatch-text" aria-hidden="true"></div>
+              <div class="token-info">
+                <h3>--text-primary</h3>
+                <p>High-contrast foreground copy meeting WCAG AA contrast.</p>
+              </div>
+            </article>
+
+            <article class="token-card">
+              <div class="token-swatch swatch-border" aria-hidden="true"></div>
+              <div class="token-info">
+                <h3>--border-subtle</h3>
+                <p>Translucent hairline divider tuned to each theme surface.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="info-callout">
+            <h3>Accessibility &amp; Minimal JavaScript</h3>
+            <p>
+              JavaScript is restricted to updating <code>data-theme</code> on
+              <code>&lt;html&gt;</code>, persisting the user’s toggle choice in
+              <code>localStorage</code>, and syncing
+              <code>aria-pressed</code> and <code>aria-label</code> on the
+              toggle button. Press <kbd>Tab</kbd> and <kbd>Enter</kbd> or
+              <kbd>Space</kbd> on the toggle to test keyboard interaction.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: CSS Animations (Spinners & Progress Bars) -->
+      <section class="section section--alt" id="animations">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Task 02 · @keyframes Motion</p>
+            <h2 class="section-title">Loading Spinners &amp; Progress Bars</h2>
+            <p class="section-description">
+              Every spinner and progress indicator below is built strictly with
+              CSS <code>@keyframes</code>, transforms, and gradients — zero
+              GIFs, zero libraries, and zero JavaScript timers.
+            </p>
+          </header>
+
+          <div class="demo-grid demo-grid--2">
+            <!-- Spinner showcase -->
+            <article class="showcase-card">
+              <div class="showcase-card__head">
+                <span class="chip">Spinners</span>
+                <h3>Continuous Circular Rotation</h3>
+              </div>
+
+              <div class="spinner-stage">
+                <figure class="spinner-item">
+                  <div
+                    class="spinner"
+                    role="status"
+                    aria-label="Primary rotating circular spinner"
+                  ></div>
+                  <figcaption>Primary Ring</figcaption>
+                </figure>
+
+                <figure class="spinner-item">
+                  <div
+                    class="spinner-dual"
+                    role="status"
+                    aria-label="Counter-rotating dual ring spinner"
+                  ></div>
+                  <figcaption>Dual Orbital</figcaption>
+                </figure>
+
+                <figure class="spinner-item">
+                  <div
+                    class="pulse-dots"
+                    role="status"
+                    aria-label="Pulsing three-dot loading indicator"
+                  >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <figcaption>Staggered Dots</figcaption>
+                </figure>
+              </div>
+
+              <pre class="code-card"><code>@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spinner {
+  animation: spin 0.9s linear infinite;
+}</code></pre>
+            </article>
+
+            <!-- Progress bar showcase -->
+            <article class="showcase-card">
+              <div class="showcase-card__head">
+                <span class="chip">Progress Bars</span>
+                <h3>Smooth Animated Tracks</h3>
+              </div>
+
+              <div class="progress-stack">
+                <div class="progress-group">
+                  <div class="progress-meta">
+                    <span>Smooth Fill Loop</span>
+                    <code>scaleX + shimmer</code>
+                  </div>
+                  <div
+                    class="progress-track progress-track--lg"
+                    role="progressbar"
+                    aria-label="Smooth continuous progress bar"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                  >
+                    <div class="progress-fill progress-fill--smooth"></div>
+                  </div>
+                </div>
+
+                <div class="progress-group">
+                  <div class="progress-meta">
+                    <span>Indeterminate Stream</span>
+                    <code>translateX</code>
+                  </div>
+                  <div
+                    class="progress-track progress-track--lg"
+                    role="progressbar"
+                    aria-label="Indeterminate sliding progress bar"
+                  >
+                    <div class="progress-fill progress-fill--indeterminate"></div>
+                  </div>
+                </div>
+
+                <div class="progress-group">
+                  <div class="progress-meta">
+                    <span>Striped Deployment Bar</span>
+                    <code>background-position</code>
+                  </div>
+                  <div
+                    class="progress-track progress-track--lg"
+                    role="progressbar"
+                    aria-label="Animated striped progress bar"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="78"
+                  >
+                    <div class="progress-fill progress-fill--striped"></div>
+                  </div>
+                </div>
+              </div>
+
+              <pre class="code-card"><code>@keyframes progressFill {
+  0%   { transform: scaleX(0.08); }
+  55%  { transform: scaleX(0.82); }
+  85%  { transform: scaleX(1); }
+  100% { transform: scaleX(0.08); }
+}</code></pre>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Pseudo-elements -->
+      <section class="section" id="pseudo-elements">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Task 03 · ::before &amp; ::after</p>
+            <h2 class="section-title">Decorative CSS Pseudo-elements</h2>
+            <p class="section-description">
+              Generated content keeps HTML clean while adding precision
+              visual accents. Every heading underline, accent card border,
+              numbered marker, and hover sweep below uses
+              <code>::before</code> and <code>::after</code>.
+            </p>
+          </header>
+
+          <div class="pseudo-card-grid">
+            <article class="accent-card" data-step="01">
+              <h3>Heading Underlines</h3>
+              <p>
+                Section headings combine a sleek <code>::before</code> eyebrow
+                rule with a gradient <code>::after</code> underline that expands
+                smoothly across the title on hover.
+              </p>
+              <span class="heading-demo">Animated Underline</span>
+              <code class="selector-pill">.heading-demo::after</code>
+            </article>
+
+            <article class="accent-card" data-step="02">
+              <h3>Card Accent Rails</h3>
+              <p>
+                Each card renders an expanding top gradient rail with
+                <code>::before</code> and a numbered step badge using
+                <code>::after</code> with <code>attr(data-step)</code> — zero
+                extra wrapper divs in the markup.
+              </p>
+              <div class="card-accent-legend">
+                <span><strong>::before</strong> Expanding top gradient rail</span>
+                <span><strong>::after</strong> Numbered <code>data-step</code> badge</span>
+              </div>
+              <code class="selector-pill">.accent-card::before / ::after</code>
+            </article>
+
+            <article class="accent-card" data-step="03">
+              <h3>Interactive Button Effects</h3>
+              <p>
+                Hover or focus the buttons below to inspect sliding background
+                fills, light sheen sweeps, and animated arrow indicators driven
+                entirely by pseudo-elements.
+              </p>
+              <div class="button-demo-row">
+                <a class="fx-btn fx-btn--sweep" href="#navigation">Sheen Sweep</a>
+                <a class="fx-btn fx-btn--slide" href="#overview">Slide Fill</a>
+              </div>
+              <code class="selector-pill">.fx-btn::before / ::after</code>
+            </article>
+          </div>
+
+          <blockquote class="styled-quote">
+            Pseudo-elements let front-end engineers layer decorative craft onto
+            semantic HTML without cluttering the DOM tree or sacrificing screen
+            reader clarity.
+            <footer>— Pattern applied across section titles, cards, and CTAs</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- Section 4: Sticky Navigation & Smooth Scrolling -->
+      <section class="section section--alt" id="navigation">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Task 04 · Layout &amp; Scroll UX</p>
+            <h2 class="section-title">Sticky Navigation &amp; Smooth Scroll</h2>
+            <p class="section-description">
+              Scroll up and down to observe the header remaining anchored with
+              frosted translucency, while every navigation link smoothly glides
+              to its target section with proper top offset clearance.
+            </p>
+          </header>
+
+          <div class="spec-grid">
+            <article class="spec-card">
+              <span class="spec-property">position: sticky;</span>
+              <p>
+                Keeps the navigation header in normal document flow until it
+                reaches the top edge of the viewport, then anchors smoothly with
+                zero layout shift.
+              </p>
+            </article>
+
+            <article class="spec-card">
+              <span class="spec-property">top: 0; z-index: 100;</span>
+              <p>
+                Guarantees the sticky bar stays pinned flush to the viewport top
+                and sits reliably above animated cards, pseudo-element layers,
+                and focus outlines.
+              </p>
+            </article>
+
+            <article class="spec-card">
+              <span class="spec-property">scroll-behavior: smooth;</span>
+              <p>
+                Applied on <code>html</code> so in-page anchor links glide
+                smoothly between sections, paired with a
+                <code>prefers-reduced-motion</code> override back to
+                <code>auto</code>.
+              </p>
+            </article>
+
+            <article class="spec-card">
+              <span class="spec-property">scroll-margin-top: 5.5rem;</span>
+              <p>
+                Prevents anchor-linked section headings from tucking behind the
+                sticky navigation bar on both desktop and mobile viewports.
+              </p>
+            </article>
+          </div>
+
+          <div class="nav-cta-strip">
+            <div>
+              <h3>Test smooth-scroll navigation live</h3>
+              <p>
+                Jump directly back to the hero or re-visit any showcase section.
+              </p>
+            </div>
+            <div class="nav-cta-actions">
+              <a class="btn btn-primary" href="#overview">Back to Top</a>
+              <a class="btn btn-outline" href="#animations">View Animations</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>Cynaris Internship · Week 2 Day 1</strong>
+          <p>CSS Advanced Showcase — Jerusha Pamella Felix</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#theming">Theming</a></li>
+          <li><a href="#animations">Animations</a></li>
+          <li><a href="#pseudo-elements">Pseudo-elements</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
