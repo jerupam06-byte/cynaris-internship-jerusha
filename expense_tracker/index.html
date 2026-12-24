@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SpendLedger — A clean, responsive Expense Tracker built with HTML, CSS, and Vanilla JavaScript featuring automatic totals, category breakdown, and localStorage persistence."
+    />
+    <title>SpendLedger — Expense Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Application Header -->
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-1" />
+              <path d="M16 12h5" />
+              <circle cx="17.5" cy="12" r="0.5" fill="currentColor" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">SpendLedger</h1>
+            <p class="brand-subtitle">Track daily spending effortlessly</p>
+          </div>
+        </div>
+
+        <span class="period-badge" id="current-period">Current Month</span>
+      </header>
+
+      <!-- Summary KPI Cards -->
+      <main class="workspace">
+        <section class="summary-grid" aria-label="Expense summary">
+          <article class="kpi-card kpi-card--primary">
+            <div class="kpi-header">
+              <span class="kpi-label">Total Expenses</span>
+              <span class="kpi-icon" aria-hidden="true">
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M6 3h12" />
+                  <path d="M6 8h12" />
+                  <path d="M6 13l8.5 8" />
+                  <path d="M6 13h3a4.5 4.5 0 0 0 0-9" />
+                </svg>
+              </span>
+            </div>
+            <p class="kpi-value" id="total-amount" aria-live="polite">₹0.00</p>
+            <p class="kpi-meta" id="total-meta">No expenses recorded yet</p>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Transactions</span>
+              <span class="kpi-icon kpi-icon--slate" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+                  <path d="M8 7h8" />
+                  <path d="M8 11h8" />
+                  <path d="M8 15h5" />
+                </svg>
+              </span>
+            </div>
+            <p class="kpi-value" id="expense-count">0</p>
+            <p class="kpi-meta" id="average-amount">Avg ₹0.00 per entry</p>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Top Category</span>
+              <span class="kpi-icon kpi-icon--amber" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 20V10" />
+                  <path d="M18 20V4" />
+                  <path d="M6 20v-4" />
+                </svg>
+              </span>
+            </div>
+            <p class="kpi-value kpi-value--compact" id="top-category">—</p>
+            <p class="kpi-meta" id="top-category-meta">Add an expense to analyze</p>
+          </article>
+        </section>
+
+        <!-- Primary Responsive Content Grid -->
+        <div class="content-grid">
+          <!-- Left Column: Add Expense Form -->
+          <section class="card form-card" aria-labelledby="form-heading">
+            <div class="card-heading">
+              <h2 class="card-title" id="form-heading">Add Expense</h2>
+              <p class="card-subtitle">Log a new spending record</p>
+            </div>
+
+            <form id="expense-form" class="expense-form" novalidate>
+              <div class="field">
+                <label for="expense-name" class="field-label">Expense Name</label>
+                <input
+                  type="text"
+                  id="expense-name"
+                  class="field-input"
+                  placeholder="e.g., Grocery run, Metro pass"
+                  maxlength="60"
+                  autocomplete="off"
+                  aria-describedby="name-error"
+                />
+                <p
+                  class="field-error is-hidden"
+                  id="name-error"
+                  role="alert"
+                ></p>
+              </div>
+
+              <div class="field">
+                <label for="expense-amount" class="field-label">Amount (INR)</label>
+                <div class="amount-wrapper">
+                  <span class="currency-prefix" aria-hidden="true">₹</span>
+                  <input
+                    type="text"
+                    id="expense-amount"
+                    class="field-input field-input--amount"
+                    placeholder="0.00"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    aria-describedby="amount-error"
+                  />
+                </div>
+                <p
+                  class="field-error is-hidden"
+                  id="amount-error"
+                  role="alert"
+                ></p>
+              </div>
+
+              <div class="field">
+                <label for="expense-category" class="field-label">Category</label>
+                <select
+                  id="expense-category"
+                  class="field-input field-select"
+                  aria-describedby="category-error"
+                >
+                  <option value="">Select a category</option>
+                  <option value="Food & Dining">Food &amp; Dining</option>
+                  <option value="Transport">Transport</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Bills & Utilities">Bills &amp; Utilities</option>
+                  <option value="Entertainment">Entertainment</option>
+                  <option value="Health">Health</option>
+                  <option value="Other">Other</option>
+                </select>
+                <p
+                  class="field-error is-hidden"
+                  id="category-error"
+                  role="alert"
+                ></p>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="add-expense-btn">
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <span>Add Expense</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- Right Column: Breakdown & History -->
+          <section class="card history-card" aria-labelledby="history-heading">
+            <!-- Category Breakdown (hidden when empty) -->
+            <div class="breakdown-section is-hidden" id="breakdown-section">
+              <div class="breakdown-header">
+                <h2 class="breakdown-title">Spending Breakdown</h2>
+                <span class="breakdown-note">Share of total</span>
+              </div>
+              <div
+                class="breakdown-bar"
+                id="breakdown-bar"
+                role="img"
+                aria-label="Category spending distribution"
+              ></div>
+              <ul class="breakdown-legend" id="breakdown-legend"></ul>
+            </div>
+
+            <!-- Expense History Toolbar -->
+            <div class="history-toolbar">
+              <div class="history-heading-group">
+                <h2 class="card-title" id="history-heading">Expense History</h2>
+                <span class="filtered-total is-hidden" id="filtered-total"></span>
+              </div>
+
+              <div class="toolbar-controls">
+                <label for="category-filter" class="visually-hidden">
+                  Filter expenses by category
+                </label>
+                <select id="category-filter" class="filter-select">
+                  <option value="all">All Categories</option>
+                  <option value="Food & Dining">Food &amp; Dining</option>
+                  <option value="Transport">Transport</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Bills & Utilities">Bills &amp; Utilities</option>
+                  <option value="Entertainment">Entertainment</option>
+                  <option value="Health">Health</option>
+                  <option value="Other">Other</option>
+                </select>
+
+                <button
+                  type="button"
+                  class="btn btn-clear"
+                  id="clear-all-btn"
+                  disabled
+                >
+                  Clear All
+                </button>
+              </div>
+            </div>
+
+            <!-- Dynamic Expense List (Event Delegation Target) -->
+            <ul class="expense-list" id="expense-list" aria-label="Recorded expenses"></ul>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="empty-state">
+              <div class="empty-illustration" aria-hidden="true">
+                <svg
+                  width="80"
+                  height="80"
+                  viewBox="0 0 84 84"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
+                    x="14"
+                    y="18"
+                    width="56"
+                    height="48"
+                    rx="12"
+                    fill="#F1F5F9"
+                    stroke="#CBD5E1"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M14 31h56"
+                    stroke="#CBD5E1"
+                    stroke-width="2"
+                  />
+                  <rect
+                    x="46"
+                    y="40"
+                    width="24"
+                    height="14"
+                    rx="7"
+                    fill="#CCFBF1"
+                    stroke="#0D9488"
+                    stroke-width="2"
+                  />
+                  <circle cx="53.5" cy="47" r="2.5" fill="#0D9488" />
+                  <rect x="24" y="42" width="14" height="4" rx="2" fill="#CBD5E1" />
+                  <rect x="24" y="50" width="10" height="4" rx="2" fill="#CBD5E1" />
+                </svg>
+              </div>
+              <h3 class="empty-title" id="empty-title">No expenses yet</h3>
+              <p class="empty-description" id="empty-description">
+                Add your first expense on the left to start tracking where your money goes.
+              </p>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <p class="footer-note">SpendLedger · Week 2 Day 5 Mini Project</p>
+        <p class="footer-storage">
+          <span class="storage-dot" aria-hidden="true"></span>
+          Automatically saved in localStorage
+        </p>
+      </footer>
+    </div>
+
+    <!-- Accessible Status Toast -->
+    <div
+      class="toast"
+      id="toast"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
