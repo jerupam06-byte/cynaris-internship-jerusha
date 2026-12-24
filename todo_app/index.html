@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TaskFlow — A clean, responsive dynamic To-Do List built with HTML, CSS, and Vanilla JavaScript DOM APIs with localStorage persistence."
+    />
+    <title>TaskFlow — Dynamic To-Do List</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Application Header -->
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 11l3 3L22 4" />
+              <path
+                d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+              />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">TaskFlow</h1>
+            <p class="brand-subtitle" id="current-date">Today</p>
+          </div>
+        </div>
+
+        <div class="header-meta">
+          <span class="progress-badge" id="progress-label" aria-live="polite">
+            0% complete
+          </span>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="workspace">
+        <!-- Summary Metrics -->
+        <section class="stats-grid" aria-label="Task statistics">
+          <article class="stat-card stat-card--total">
+            <div class="stat-header">
+              <span class="stat-label">Total Tasks</span>
+              <span class="stat-dot" aria-hidden="true"></span>
+            </div>
+            <p class="stat-value" id="total-count">0</p>
+          </article>
+
+          <article class="stat-card stat-card--pending">
+            <div class="stat-header">
+              <span class="stat-label">Pending</span>
+              <span class="stat-dot" aria-hidden="true"></span>
+            </div>
+            <p class="stat-value" id="pending-count">0</p>
+          </article>
+
+          <article class="stat-card stat-card--completed">
+            <div class="stat-header">
+              <span class="stat-label">Completed</span>
+              <span class="stat-dot" aria-hidden="true"></span>
+            </div>
+            <p class="stat-value" id="completed-count">0</p>
+          </article>
+        </section>
+
+        <!-- Overall Progress Bar -->
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="Overall task completion progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          id="progress-bar"
+        >
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <!-- Primary Task Panel -->
+        <section class="panel" aria-label="Task management panel">
+          <!-- Add Task Form -->
+          <form class="task-form" id="task-form" novalidate>
+            <label for="task-input" class="visually-hidden">
+              Enter a new task
+            </label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="task-input"
+                class="task-input"
+                placeholder="What needs to get done today?"
+                maxlength="140"
+                autocomplete="off"
+                aria-describedby="input-error char-count"
+              />
+              <span class="char-count" id="char-count" aria-live="off">
+                0/140
+              </span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="add-task-btn">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>Add Task</span>
+            </button>
+          </form>
+
+          <!-- Inline Validation Message -->
+          <p
+            class="input-error is-hidden"
+            id="input-error"
+            role="alert"
+            aria-live="assertive"
+          ></p>
+
+          <!-- Toolbar: Filter Tabs & Clear Completed Control -->
+          <div class="toolbar">
+            <div
+              class="filter-group"
+              id="filter-group"
+              role="group"
+              aria-label="Filter tasks"
+            >
+              <button
+                type="button"
+                class="filter-btn active"
+                data-filter="all"
+                aria-pressed="true"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="pending"
+                aria-pressed="false"
+              >
+                Pending
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="completed"
+                aria-pressed="false"
+              >
+                Completed
+              </button>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-ghost"
+              id="clear-completed-btn"
+              disabled
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                <path d="M10 11v6" />
+                <path d="M14 11v6" />
+              </svg>
+              <span>Clear Completed</span>
+            </button>
+          </div>
+
+          <!-- Dynamic Task List (Event Delegation Target) -->
+          <ul
+            class="task-list"
+            id="task-list"
+            aria-label="Task list"
+          ></ul>
+
+          <!-- Empty State Illustration & Message -->
+          <div class="empty-state" id="empty-state">
+            <div class="empty-illustration" aria-hidden="true">
+              <svg
+                width="76"
+                height="76"
+                viewBox="0 0 80 80"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect
+                  x="16"
+                  y="14"
+                  width="48"
+                  height="56"
+                  rx="10"
+                  fill="#F1F5F9"
+                  stroke="#CBD5E1"
+                  stroke-width="2"
+                />
+                <rect
+                  x="29"
+                  y="9"
+                  width="22"
+                  height="10"
+                  rx="5"
+                  fill="#E0E7FF"
+                  stroke="#6366F1"
+                  stroke-width="2"
+                />
+                <circle cx="29" cy="33" r="4" fill="#A5B4FC" />
+                <rect x="38" y="31" width="18" height="4" rx="2" fill="#CBD5E1" />
+                <circle cx="29" cy="46" r="4" fill="#A5B4FC" />
+                <rect x="38" y="44" width="14" height="4" rx="2" fill="#CBD5E1" />
+                <path
+                  d="M26 59l2.2 2.2L32.5 57"
+                  stroke="#10B981"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <rect x="38" y="57" width="16" height="4" rx="2" fill="#CBD5E1" />
+              </svg>
+            </div>
+            <h2 class="empty-title" id="empty-title">Your workspace is clear</h2>
+            <p class="empty-description" id="empty-description">
+              Add your first task above to start organizing your day.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer Hint -->
+      <footer class="app-footer">
+        <p class="footer-item">
+          Press <kbd>Enter</kbd> to add a task quickly
+        </p>
+        <p class="footer-item footer-storage">
+          <span class="storage-indicator" aria-hidden="true"></span>
+          Saved automatically in localStorage
+        </p>
+      </footer>
+    </div>
+
+    <!-- Accessible Status Toast -->
+    <div
+      class="toast"
+      id="toast"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
